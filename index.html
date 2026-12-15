@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>末日危途 · 逃离 G 港</title><style>body{margin:0;display:grid;place-items:center;height:100dvh;background:radial-gradient(ellipse at bottom,#26353a,#090f14);color:#efece1;font:16px system-ui}main{width:min(84%,490px)}small{letter-spacing:.24em;color:#eda767}progress{width:100%;accent-color:#eda767}p{color:#c2cbcc}button{font:inherit;padding:10px 20px}</style><main><small>G HARBOR / 25</small><h1>末日危途 · 逃离 G 港</h1><p>电脑试玩 · 需键盘和鼠标</p><progress value="0" max="17"></progress><p id="msg">正在加载港区…</p><button hidden onclick="location.reload()">重新加载</button></main><script>
+async function loadGame(){
+const a=[],bar=document.querySelector('progress'),m=document.querySelector('#msg');let next=0,done=0;
+async function get(){while(next<17){let i=next++;for(let k=0;k<3;k++){try{const r=await fetch('g'+i+'.bin');if(!r.ok)throw Error();a[i]=await r.arrayBuffer();break}catch(e){if(k==2)throw e}}bar.value=++done;m.textContent='正在加载港区 · '+Math.round(100*done/17)+'%'}}
+await Promise.all([get(),get(),get(),get()]);m.textContent='正在进入 G 港…';
+const html=await new Response(new Blob(a).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+document.open();document.write(html);document.close()
+}
+loadGame().catch(()=>{document.querySelector('#msg').textContent='加载失败，请使用新版 Chrome 或 Edge 重试。';document.querySelector('button').hidden=false})
+</script></html>
