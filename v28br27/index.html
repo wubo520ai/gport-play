@@ -7,4 +7,132 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 65% 105%,#304447 0,#172326 43%,#0a1013 85%);color:#eeeae1;font:16px/1.6 "Microsoft YaHei",sans-serif}main{width:min(86%,520px)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{font:600 13px monospace;letter-spacing:.18em;color:#efb572}h1{font-size:clamp(27px,5.2vw,42px);line-height:1.3;margin:23px 0 9px}p,footer{color:#bcc9c8}p{margin:0}progress{display:block;appearance:none;border:0;background:#405050;color:#efb572;width:100%;height:5px;margin:39px 0 14px}progress::-webkit-progress-bar{background:#405050}progress::-webkit-progress-value{background:#efb572}progress::-moz-progress-bar{background:#efb572}footer{font-size:14px}output{font-variant-numeric:tabular-nums}button{background:#efb572;color:#141b1d;padding:10px 30px;border:0;border-radius:2px;font-weight:bold;font-size:16px;margin-top:20px;cursor:pointer}small{display:block;margin-top:20px;color:#a4b7b6}a{color:inherit}
 </style></head>
 <body><main><header><span>G HARBOR　/　SIREN</span><span>V28.0 · BR27</span></header>
-<h1>本次试玩已结束</h1><p>《猎杀者游戏 · 逃离 G 港》</p><small>本轮电脑试玩已于 2026 年 12 月 16 日 20:43:05（北京时间）结束。感谢参与。</small></main></body></html>
+<h1>猎杀者游戏 · 逃离 G 港</h1><p>电脑试玩　·　键盘和鼠标</p>
+<small style="color:#efb572;margin-top:12px">本次试玩至 12 月 16 日 21:51:00（北京时间）</small>
+<progress aria-label="港区加载进度" value="0" max="100"></progress><footer><span id="msg" role="status">正在连接港区…</span><output>0%</output></footer>
+<button hidden>继续加载</button>
+<small>首次加载约 191 MB，请使用新版 Chrome 或 Edge。<br>WASD 移动或驾驶　·　鼠标控制视角　·　按住右键瞄准 · 左键射击　·　F 上下车</small>
+<small><a href="../THREE-LICENSE.txt" target="_blank" rel="noopener">Three.js · MIT</a></small>
+<noscript>需要启用 JavaScript 才能进入游戏。</noscript>
+</main>
+<script>
+(()=>{
+'use strict';
+const cfg={"files":[["../g0.bin",8388608,"b47337381c53f1dab404b92f876abaf872a5186dcf31cdbc2fa77ad946bf518d"],["../g1.bin",8388608,"a28ebc924c5202397b0888f90dbdcb4321f4b60c332480a5668e62b950e43da4"],["../g2.bin",8388608,"f4c594abc7c29d4274bd392cd0fb5ada939bfc5d5b2077dd6f049640b294cc61"],["../g3.bin",8388608,"fb9a5dbc756d1d4abbcb150133ad1c07d363ddcbc4f1a15c8857c6c41b4ec721"],["../g4.bin",8388608,"02a5517a42fe58a98c7801e92c33bf381f41721645d1c32e3b480ce14fc39cb3"],["../g5.bin",8388608,"7faf92c88ad6e247ef7357f0d6c87782ffd434094ff9168a519c1714774429a3"],["../g6.bin",8388608,"db0cd66eb103b109619b19df3224ad4dd031c84a506914dde377c08c8374ffb5"],["../g7.bin",8388608,"dc95dbd531bb12e659e3aeb7a09aebcf91a3606447611befeaeef38943712ffd"],["../g8.bin",8388608,"79667329bb37e460caa85c5aa2c8aafc1e31c8836cba951f0133804b5ffc98fb"],["../g9.bin",8388608,"65695c0b9e2280507a2bbbad122865f8046dabfa4547eafc44a5f81328d29600"],["../g10.bin",8388608,"48cc3c5f3581c12a19c3ad5d601ec6249049d5f1cdb0f0b784397ac543a3b65f"],["../g11.bin",8388608,"9bc1ef9b489d2cb44023682dd1f0c040dcb234768c54980d6b313cb01fb995fd"],["../g12.bin",8388608,"a6d24ddce324df4eda7a70d8487656d190ad0253efa57ed885900c7f880fcea5"],["../g13.bin",8388608,"a05d2bf32059f80cd101d5f054592048b7dc5348cdc6d2d07c4603ee90989554"],["../g14.bin",8388608,"0df1dbc8a4e8a8a07f58addad1ce4cb4789d0f0a058447c5bc2e86d694ead38f"],["../g15.bin",8388608,"287cd352c11ab87f95181079c96e35775102d0cf90520cae2375ae9a879649ba"],["../g16.bin",2462064,"e23502a263f60ba0d686a622565b0795a833383f7f171c6bab192f93471a4db0"],["../v27/m-2b5ae5aa8689f5.bin",4194304,"2b5ae5aa8689f5b87ac8b231a2aef807e4d4d3c0787c5cd39555aae299cc577a"],["../v27/m-f1aa3b95105250.bin",4194304,"f1aa3b95105250f58e5d2440ccb4dcf4458e44925620493aebcf8dfb05dd24d7"],["../v27/m-28c2f2c1816197.bin",4194304,"28c2f2c18161975da52ae6211d3309dd9c474f6cbe1007e12920831f63df5545"],["../v27/m-67d8c94259ce61.bin",4194304,"67d8c94259ce6189762f70313cd4233ed6338cff603ffb5a59c604501f0fe6a6"],["../v27/m-ddf2d69ee13801.bin",932278,"ddf2d69ee138015fe57ebf6fb29ef73cf8580f8643f145106574046d50329593"],["game-3ddee28255f7d2.bin",4194304,"3ddee28255f7d2d0fb62b6c7f9ffaa7097dc4afa78ddd400d37da8de7f997b5b"],["game-b7135138e8c669.bin",4194304,"b7135138e8c66993273442e2431e68579cdd06fc08056640ca5fddf854cc4856"],["game-07332137f0c838.bin",4194304,"07332137f0c838d079e75784c08a8e964620bdd2ab0b877ff91e79afd3959a45"],["game-ace0bf151ea065.bin",4194304,"ace0bf151ea0654e986674e1b1288e9c11a9eeb8cb19260c09c8bb2e937abaaa"],["game-5619f4cabb0b08.bin",4194304,"5619f4cabb0b085c91398c30454300db3cd0711ee851443b9ce39e5e83a14c8f"],["game-e886c0e2790a13.bin",4194304,"e886c0e2790a13031850a87cf77557fb55c0e18083b267329a02e54481580afa"],["game-b05381d1f63568.bin",4194304,"b05381d1f63568be6b30c9343a23546f7f4ea28a039a055cd45c9e08cde868b2"],["game-0cbbb27feea3c4.bin",4194304,"0cbbb27feea3c4bc2ef4c51e609d69ce129b3b81db3fea478748655be4f7b428"],["game-31ca5307f8ff4b.bin",2814921,"31ca5307f8ff4b84263a7a273ef6c707fd0e64e9a8e5c20ea2a9b79b572eab82"]],"spans":[618850,614692,154963271,22798250,201086922],"expected":"e745f336421bae2c2e42b4768b7060a8db240db7e29345b1a587ef8c012a692d","size":272340406,"split":631926};
+const bar=document.querySelector('progress'),text=document.getElementById('msg'),pct=document.querySelector('output'),retry=document.querySelector('button');
+const loaded=[],total=cfg.files.reduce((n,v)=>n+v[1],0);
+let have=0;
+const delay=t=>new Promise(resolve=>setTimeout(resolve,t));
+function show(value,title){bar.value=value;pct.textContent=value+'%';text.textContent=title}
+async function digest(bytes){
+ const sum=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(sum),v=>v.toString(16).padStart(2,'0')).join('');
+}
+const until=Date.parse('2026-12-16T13:51:00.000Z');
+let nowAtStart=0,tickStart=0,wallStart=0,checkTimer=0,closed=false,playing=false;
+const label='2026 年 12 月 16 日 21:51:00（北京时间）';
+function left(){
+ return until-nowAtStart-Math.max(0,performance.now()-tickStart,Date.now()-wallStart);
+}
+function expired(){
+ if(closed)return true;
+ if(!nowAtStart||left()>0)return false;
+ closed=true;clearTimeout(checkTimer);
+ if(playing){
+   try{document.exitPointerLock?.()}catch{}
+   location.replace(location.pathname+'?end=1797429060');
+ }else{
+   loaded.length=0;
+   document.querySelector('main').innerHTML='<header>G HARBOR　 /　 V28.0 · BR27</header><h1>本次试玩已结束</h1><p>《猎杀者游戏 · 逃离 G 港》</p><small>本轮电脑试玩已于 '+label+' 结束。感谢参与。</small>';
+ }
+ return true;
+}
+function armWindow(){
+ function check(){
+   clearTimeout(checkTimer);
+   if(!expired())checkTimer=setTimeout(check,Math.min(5000,Math.max(1,left())));
+ }
+ document.addEventListener('visibilitychange',check);
+ window.addEventListener('pageshow',check);
+ window.addEventListener('focus',check);
+ check();
+}
+async function verifyTime(){
+ if(new URL(location.href).searchParams.get('end')==='1797429060'){
+   nowAtStart=until;expired();return;
+ }
+ const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),12000);
+ try{
+   const q=new URL('index.html',location.href);q.searchParams.set('time',crypto.randomUUID());
+   const res=await fetch(q,{method:'HEAD',cache:'no-store',credentials:'omit',redirect:'error',signal:abort.signal});
+   const date=Date.parse(res.headers.get('Date')),age=Number(res.headers.get('Age')||0);
+   if(!res.ok||!Number.isFinite(date)||!Number.isFinite(age)||age<0)throw Error('time');
+   nowAtStart=date+age*1000;
+   const begins=until-1800000;if(nowAtStart<begins){text.textContent="即将开放，页面将自动刷新…";setTimeout(()=>location.reload(),Math.max(1100,Math.min(8000,begins-nowAtStart+150)));return;}
+   tickStart=performance.now();wallStart=Date.now();
+   armWindow();
+   if(!expired())await run();
+ }catch(e){
+   if(!closed){text.textContent='暂时无法核对试玩时间，请重新连接。';retry.hidden=false;retry.onclick=()=>location.reload();}
+ }finally{clearTimeout(timeout)}
+}
+async function load(i){
+ if(expired())throw Error("closed");
+ if(loaded[i])return;
+ const [url,size,expected]=cfg.files[i];
+ for(let k=0;k<5;k++){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),75000);
+  try{
+   const response=await fetch(url,{signal:controller.signal,cache:k===0?'default':'reload',credentials:'omit'});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const data=await response.arrayBuffer();
+   if(data.byteLength!==size||await digest(data)!==expected)throw Error('Part check');
+   loaded[i]=data;have+=size;
+   show(Math.floor(have*92/total),'正在加载港区　'+Math.floor(have/1000000)+' / 191 MB');
+   return;
+  }catch(e){
+   if(k===4)throw e;
+   text.textContent='正在重连，已下载内容保留…';
+   await delay(700*(2**k));
+  }finally{clearTimeout(timer)}
+ }
+}
+async function unpack(parts){
+ const stream=new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'));
+ return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function assemble(){
+ const [to,from,cut,last,end]=cfg.spans;
+ const patch=await unpack(loaded.slice(17,22));
+ const controls=await unpack(loaded.slice(22));
+ const base=await unpack(loaded.slice(0,17));
+ show(96,'正在校验 V28.0 · BR27…');
+ const bytes=new Uint8Array(cfg.size);let p=0;
+ for(const seg of [controls.subarray(0,cfg.split),base.subarray(from,cut),patch.subarray(to,last),base.subarray(cut,end),controls.subarray(cfg.split)]){
+  bytes.set(seg,p);p+=seg.length;
+ }
+ if(p!==cfg.size||await digest(bytes)!==cfg.expected)throw Error('Game check');
+ return bytes;
+}
+async function run(){
+ if(!nowAtStart||expired())return;
+ if(!window.DecompressionStream||!window.crypto?.subtle){
+  text.textContent='请在电脑上使用新版 Chrome 或 Edge 打开。';return;
+ }
+ retry.hidden=true;let index=0;
+ try{
+  async function work(){while(index<cfg.files.length){await load(index++);}}
+  const results=await Promise.allSettled([work(),work(),work(),work()]);
+  const issue=results.find(r=>r.status==='rejected');if(issue)throw issue.reason;
+  show(93,'正在解压场景和人物…');
+  const bytes=await assemble();loaded.length=0;
+  show(100,'正在进入 G 港…');await delay(60);
+  const game=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  if(expired())return;
+  playing=true;document.open();document.write(game);document.close();armWindow();
+ }catch(e){console.error('G Harbor V28.0 · BR27',e);text.textContent='加载中断，可继续重试。';retry.hidden=false;}
+}
+retry.onclick=()=>{if(loaded.filter(Boolean).length===cfg.files.length)location.reload();else run()};
+verifyTime();
+})();
+</script></body></html>
