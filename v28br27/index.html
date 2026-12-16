@@ -8,6 +8,7 @@
 </style></head>
 <body><main><header><span>G HARBOR　/　SIREN</span><span>V28.0 · BR27</span></header>
 <h1>猎杀者游戏 · 逃离 G 港</h1><p>电脑试玩　·　键盘和鼠标</p>
+<small style="color:#efb572;margin-top:12px">本次试玩至 12 月 16 日 20:43:05（北京时间）</small>
 <progress aria-label="港区加载进度" value="0" max="100"></progress><footer><span id="msg" role="status">正在连接港区…</span><output>0%</output></footer>
 <button hidden>继续加载</button>
 <small>首次加载约 191 MB，请使用新版 Chrome 或 Edge。<br>WASD 移动或驾驶　·　鼠标控制视角　·　按住右键瞄准 · 左键射击　·　F 上下车</small>
@@ -27,7 +28,55 @@ async function digest(bytes){
  const sum=await crypto.subtle.digest('SHA-256',bytes);
  return Array.from(new Uint8Array(sum),v=>v.toString(16).padStart(2,'0')).join('');
 }
+const until=Date.parse('2026-12-16T12:43:05Z');
+let nowAtStart=0,tickStart=0,wallStart=0,checkTimer=0,closed=false,playing=false;
+const label='2026 年 12 月 16 日 20:43:05（北京时间）';
+function left(){
+ return until-nowAtStart-Math.max(0,performance.now()-tickStart,Date.now()-wallStart);
+}
+function expired(){
+ if(closed)return true;
+ if(!nowAtStart||left()>0)return false;
+ closed=true;clearTimeout(checkTimer);
+ if(playing){
+   try{document.exitPointerLock?.()}catch{}
+   location.replace(location.pathname+'?end=1797424985');
+ }else{
+   loaded.length=0;
+   document.querySelector('main').innerHTML='<header>G HARBOR　 /　 V28.0 · BR27</header><h1>本次试玩已结束</h1><p>《猎杀者游戏 · 逃离 G 港》</p><small>本轮电脑试玩已于 '+label+' 结束。感谢参与。</small>';
+ }
+ return true;
+}
+function armWindow(){
+ function check(){
+   clearTimeout(checkTimer);
+   if(!expired())checkTimer=setTimeout(check,Math.min(5000,Math.max(1,left())));
+ }
+ document.addEventListener('visibilitychange',check);
+ window.addEventListener('pageshow',check);
+ window.addEventListener('focus',check);
+ check();
+}
+async function verifyTime(){
+ if(new URL(location.href).searchParams.get('end')==='1797424985'){
+   nowAtStart=until;expired();return;
+ }
+ const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),12000);
+ try{
+   const q=new URL('index.html',location.href);q.searchParams.set('time',crypto.randomUUID());
+   const res=await fetch(q,{method:'HEAD',cache:'no-store',credentials:'omit',redirect:'error',signal:abort.signal});
+   const date=Date.parse(res.headers.get('Date')),age=Number(res.headers.get('Age')||0);
+   if(!res.ok||!Number.isFinite(date)||!Number.isFinite(age)||age<0)throw Error('time');
+   nowAtStart=date+age*1000;
+   tickStart=performance.now();wallStart=Date.now();
+   armWindow();
+   if(!expired())await run();
+ }catch(e){
+   if(!closed){text.textContent='暂时无法核对试玩时间，请重新连接。';retry.hidden=false;retry.onclick=()=>location.reload();}
+ }finally{clearTimeout(timeout)}
+}
 async function load(i){
+ if(expired())throw Error("closed");
  if(loaded[i])return;
  const [url,size,expected]=cfg.files[i];
  for(let k=0;k<5;k++){
@@ -65,6 +114,7 @@ async function assemble(){
  return bytes;
 }
 async function run(){
+ if(!nowAtStart||expired())return;
  if(!window.DecompressionStream||!window.crypto?.subtle){
   text.textContent='请在电脑上使用新版 Chrome 或 Edge 打开。';return;
  }
@@ -77,10 +127,11 @@ async function run(){
   const bytes=await assemble();loaded.length=0;
   show(100,'正在进入 G 港…');await delay(60);
   const game=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
-  document.open();document.write(game);document.close();
+  if(expired())return;
+  playing=true;document.open();document.write(game);document.close();armWindow();
  }catch(e){console.error('G Harbor V28.0 · BR27',e);text.textContent='加载中断，可继续重试。';retry.hidden=false;}
 }
 retry.onclick=()=>{if(loaded.filter(Boolean).length===cfg.files.length)location.reload();else run()};
-run();
+verifyTime();
 })();
 </script></body></html>
